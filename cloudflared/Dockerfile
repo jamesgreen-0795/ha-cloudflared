@@ -8,9 +8,9 @@
 # when Cloudflare or Alpine release something new, and nothing changes until
 # that pull request is merged. CI refuses a FROM line without a digest.
 
-FROM cloudflare/cloudflared:2026.12.2 AS cloudflared
+FROM cloudflare/cloudflared:2026.12.2@sha256:1984c699f48667554b8249e4f4953bf3d217ec20a9f6974a3770fb79712087e4 AS cloudflared
 
-FROM alpine:3.25
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # Cloudflare builds cloudflared with CGO_ENABLED=0, so the binary is static and
 # runs on Alpine. Alpine provides the CA certificates and a shell for run.sh.
