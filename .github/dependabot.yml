@@ -1,0 +1,22 @@
+---
+version: 2
+updates:
+  # The pinned cloudflared and Alpine images. Each update is a pull request;
+  # nothing changes on anyone's device until it's merged and they click Update.
+  - package-ecosystem: docker
+    directory: /cloudflared
+    schedule:
+      interval: daily
+    # Wait a few days after a release before proposing it, so a bad release
+    # has time to be noticed and pulled. Security updates aren't delayed.
+    cooldown:
+      default-days: 3
+    labels: [dependencies]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
